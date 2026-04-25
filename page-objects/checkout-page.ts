@@ -10,7 +10,7 @@ export class CheckoutPage extends BasePage {
     private submitButton = 'button[type="submit"]';
 
     async isLoaded(): Promise<boolean> {
-        return await this.isElementVisible('button[type="submit"]');
+        return await this.isElementVisible(this.submitButton);
     }
 
     /**

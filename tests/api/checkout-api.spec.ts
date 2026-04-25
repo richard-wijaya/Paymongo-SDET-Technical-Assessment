@@ -3,7 +3,7 @@ import { ApiHelper } from '../../utils/api-helper';
 import { API_ENDPOINTS } from '../../utils/api-endpoints';
 import { TEST_DATA } from '../../utils/test-data';
 
-test.describe('Health Check', () => {
+test.describe('API - Health Check ', () => {
     let api: ApiHelper;
 
     test.beforeAll(async ({ request }) => {
@@ -21,7 +21,7 @@ test.describe('Health Check', () => {
     });
 });
 
-test.describe('Email Validation', () => {
+test.describe('API - Email Validation', () => {
     let api: ApiHelper;
 
     test.beforeAll(async ({ request }) => {
@@ -38,7 +38,7 @@ test.describe('Email Validation', () => {
     });
 });
 
-test.describe('Card Validation', () => {
+test.describe('API - Card Validation', () => {
     let api: ApiHelper;
 
     test.beforeAll(async ({ request }) => {
@@ -66,7 +66,7 @@ test.describe('Card Validation', () => {
     });
 });
 
-test.describe('Checkout', () => {
+test.describe('API - Checkout', () => {
     let api: ApiHelper;
 
     test.beforeAll(async ({ request }) => {
