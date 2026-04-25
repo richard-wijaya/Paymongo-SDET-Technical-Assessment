@@ -35,4 +35,22 @@ test.describe('UI - Checkout Page', () => {
         // Assert that success message is displayed after form submission
         await checkoutPage.waitForText('Payment processed successfully', 10000);
     });
+
+    test('should show validation error for invalid card number', async () => {
+        // Validate that all necessary elements are loaded
+        await checkoutPage.validateCheckoutPageLoaded();
+
+        //Submit form with invalid card number
+        await checkoutPage.fillCheckoutForm({
+            email: TEST_DATA.email,
+            cardNumber: TEST_DATA.invalidCard.cardNumber,
+            expiry: TEST_DATA.validCard.expiry,
+            cvv: TEST_DATA.validCard.cvv,
+            amount: String(TEST_DATA.validCard.amount),
+        });
+        await checkoutPage.submitForm();
+
+        // Assert that error message is displayed for invalid card number
+        await checkoutPage.waitForText('Please enter a valid card number', 10000);
+    });
 });

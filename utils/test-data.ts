@@ -8,6 +8,7 @@ export const TEST_DATA = {
         amount: 100,
     },
     invalidCard: {
-        cardNumber: '1234567890123456',
+        cardNumberRaw: '1234567890123456',
+        cardNumber: '1234 5678 9012 3456',
     },
 } as const;
