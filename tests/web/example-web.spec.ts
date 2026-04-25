@@ -7,12 +7,19 @@ test.describe('Web Automation Example', () => {
     });
 
     test('should load homepage successfully', async ({ page }) => {
-        // Example: Check if page loads and has expected title
-        await expect(page).toHaveTitle(/Home|Welcome/i);
+        // Check if page loads and has expected title
+        await expect(page).toHaveTitle('Payment Checkout App');
 
-        // Example: Check if main navigation is visible
-        const navigation = page.locator('nav, .navbar, [role="navigation"]');
-        await expect(navigation).toBeVisible();
+        // Check if form fields are visible
+        await expect(page.locator('input[name="email"]')).toBeVisible();
+        await expect(page.locator('input[name="cardNumber"]')).toBeVisible();
+        await expect(page.locator('input[name="expiry"]')).toBeVisible();
+        await expect(page.locator('input[name="cvv"]')).toBeVisible();
+        await expect(page.locator('input[name="amount"]')).toBeVisible();
+
+        // Check if submit button is visible
+        const submitButton = page.locator('button[type="submit"]');
+        await expect(submitButton).toBeVisible();
     });
 
     test('should handle form submission', async ({ page }) => {
