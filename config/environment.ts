@@ -13,8 +13,8 @@ interface EnvironmentConfig {
 
 const environments: Record<Environment, EnvironmentConfig> = {
     staging: {
-        baseUrl: process.env.STAGING_BASE_URL || 'https://staging.example.com',
-        apiUrl: process.env.STAGING_API_URL || 'https://api-staging.example.com',
+        baseUrl: process.env.STAGING_BASE_URL || 'http://localhost:3000',
+        apiUrl: process.env.STAGING_API_URL || 'http://localhost:8080',
         timeout: 30000,
     },
     uat: {
